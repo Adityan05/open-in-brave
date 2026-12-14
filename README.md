@@ -2,9 +2,17 @@
 
 # <img src="extension/icons/48.png" width="34" alt=""> Open in Brave
 
-Right-click a link or the current page in Google Chrome to open it in Brave on Windows. The extension passes along the full web address, including query parameters and video timestamps already in the URL.
+Open any web link or your current Chrome page directly in Brave on Windows with a simple right-click. Full URLs, query parameters, and existing video timestamps are preserved.
 
-[Install](#install) · [Use Open in Brave](#use-open-in-brave) · [Troubleshooting](#troubleshooting) · [Technical details](#technical-details) · [Uninstall](#uninstall)
+<p align="center">
+  <img src="docs/screenshots/process.gif" width="850" alt="Demonstration of opening a YouTube link from Chrome in Brave using the right-click menu">
+</p>
+
+**Want to try it?** Once installed, right-click [this totally harmless link](https://www.youtube.com/watch?v=dQw4w9WgXcQ) and select **Open in Brave**.
+
+---
+
+[Install](#install) · [Usage](#use-open-in-brave) · [Troubleshooting](#troubleshooting) · [Technical details](#technical-details) · [Uninstall](#uninstall)
 
 ## Install
 
