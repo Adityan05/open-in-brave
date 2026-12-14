@@ -10,24 +10,34 @@ Setup has two parts. First, install the Windows helper that starts Brave. Then, 
 
 ### Before you start
 
-These steps show Windows 11. Install [Google Chrome](https://www.google.com/chrome/), [Brave Stable](https://brave.com/download/) and [Python 3.10 or newer](https://www.python.org/downloads/windows/) on the same PC. Make sure Windows can find `python.exe` on your PATH. You don't need extra Python packages.
+On Windows 11, install [Google Chrome](https://www.google.com/chrome/), [Brave Stable](https://brave.com/download/) and [Python 3.10 or newer](https://www.python.org/downloads/windows/). Include **Tcl/Tk and IDLE** in the Python installation. Setup looks for `python.exe` on PATH and can also use the `py` launcher. No additional Python packages are needed.
+
+**Upgrading from the PowerShell installer?** Update the files in the same project folder. Run **Setup.cmd → Repair helper** once to update Windows Installed apps. Leave the existing Chrome extension enabled. If the original helper lives in another permanent folder, uninstall it there before moving.
+
+The installer now uses Python and Tkinter. The screenshots show the earlier Windows interface. The steps and button names are the same.
 
 <details>
-<summary>Optional · Check Python in PowerShell</summary>
+<summary>Optional · Check Python and Tkinter</summary>
 
-Open PowerShell and run the following command.
+Open Command Prompt and run these commands.
 
-```powershell
+```bat
 python --version
+python -m tkinter
 ```
 
-Look for Python 3.10 or later. If the command opens the Microsoft Store or Windows can't find Python, install Python with the option to add it to PATH. Reopen PowerShell and check again.
+Look for Python 3.10 or later and a small Tk window. Close that window. If you use the Python launcher, substitute `py -3` for `python`. If neither works, check the Python installation and reopen Command Prompt.
 
 </details>
 
 ### 1. Download the project and open Setup
 
-On GitHub, choose **Code → Download ZIP**. In File Explorer, right-click the ZIP, choose **Extract All**, and pick a permanent folder that only trusted users can edit. Open the extracted folder containing `extension`, `native`, and `Setup.cmd`.
+> [!IMPORTANT]
+> **Extract the whole ZIP before opening Setup.** Windows may run a file opened inside a ZIP from a temporary folder. Chrome needs a stable path to the helper every time you open a link.
+
+1. On GitHub, choose **Code → Download ZIP**.
+2. In File Explorer, right-click the downloaded ZIP, choose **Extract All**, and select a permanent folder you control, such as a folder under Documents.
+3. Close the ZIP window. In the extracted copy, open the folder containing `extension`, `native`, `Setup.cmd` and `Uninstall.cmd`.
 
 Double-click **Setup.cmd**. If Windows hides file extensions, look for **Setup** just above **Uninstall**. A console window may appear briefly while the installer opens.
 
@@ -36,11 +46,12 @@ Double-click **Setup.cmd**. If Windows hides file extensions, look for **Setup**
 **Keep this folder in place.** Chrome loads the extension from it, and the helper runs from the same project folder.
 
 <details>
-<summary>Optional · Start the same installer from PowerShell</summary>
+<summary>Optional · Verify the files and start setup from a terminal</summary>
 
-In the folder shown above, right-click an empty area and choose **Open in Terminal**. In a PowerShell tab, run the command below once. Skip this if you already double-clicked **Setup**.
+Open a terminal in the extracted project folder. The first command checks the package without writing files or changing the registry. The second opens the same window as double-clicking **Setup**.
 
-```powershell
+```bat
+python -I -S -B native\setup.py --check
 .\Setup.cmd
 ```
 
@@ -103,6 +114,18 @@ The extension preserves repeated parameters, their order, percent escapes and fr
 
 ## Troubleshooting
 
+### Setup was opened inside a ZIP
+
+Close the archive and [extract the complete project](#install). Open **Setup.cmd** in the extracted folder. If a previous attempt registered a temporary path, review the message and choose **Repair helper**. If there is no registration, choose **Install helper**. To remove an old temporary registration instead, open **Uninstall.cmd** in the new extracted folder and confirm removal. Setup never deletes files from the old temporary path.
+
+If you already loaded the Chrome extension from a temporary location, remove its card at `chrome://extensions/` and load the permanent `extension` folder again.
+
+### An earlier installer reported a PowerShell signature error
+
+The current **Setup.cmd** and **Uninstall.cmd** launch Python directly. If you still see an error mentioning `setup.ps1`, check that you opened the updated launcher. An older entry in Windows Settings may still refer to PowerShell until you complete **Repair helper**. To remove it instead, use the current **Uninstall.cmd** from the original folder. Setup leaves Windows security settings unchanged.
+
+### Other issues
+
 An **!** on the extension icon means the last request failed. Hover over the pinned icon for details, or open **Errors** on the extension card at `chrome://extensions/`. The badge clears after a successful request.
 
 | What you see | What to do |
@@ -126,7 +149,7 @@ The extension has no background server, telemetry, URL log or external API. Brav
 
 The helper looks for `BraveSoftware\Brave-Browser\Application\brave.exe` under `%ProgramW6432%`, `%ProgramFiles%`, `%ProgramFiles(x86)%` and `%LOCALAPPDATA%`.
 
-The launchers use Windows PowerShell's `RemoteSigned` policy for setup only. Your saved execution policy stays unchanged. Setup creates `native\launch.cmd` and `native\com.open_in_brave.host.json`. The first registry key below tells Chrome where to find the host manifest. The second adds the helper to Windows Installed apps. Both apply only to your account.
+Setup uses Python's built-in `winreg` module and creates `native\launch.cmd` and `native\com.open_in_brave.host.json`. The first registry key below tells Chrome where to find the host manifest. The second adds the helper to Windows Installed apps with a Python uninstall command. Both apply only to your account. If you move or upgrade Python, run **Setup.cmd** again to repair the interpreter paths.
 
 ```text
 HKCU\Software\Google\Chrome\NativeMessagingHosts\com.open_in_brave.host
@@ -138,16 +161,14 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\com.open_in_brave.host
 <details>
 <summary>Run the automated tests</summary>
 
-From the project folder, run these commands in PowerShell. The extension tests require Node.js 20 or newer. Node.js is only needed for testing.
+Run these commands from the project folder on Windows. The extension tests require Node.js 20 or newer. Node.js is only needed for testing.
 
-```powershell
+```bat
 python -B -m unittest discover -s tests -v
 node --test tests/extension.test.js
-.\tests\setup.test.ps1
-.\tests\installed-app.test.ps1
 ```
 
-The tests simulate browser launches, check the manifest and icons, and exercise the Python host with an invalid request. The Windows tests run the setup controls off screen and simulate registry operations in memory.
+The tests simulate browser launches, check the manifest and icons, and exercise the Python host with an invalid request. Windows tests cover isolated ZIP launches, temporary registrations, off-screen setup controls and registry operations simulated in memory.
 
 </details>
 
@@ -155,7 +176,7 @@ The tests simulate browser launches, check the manifest and icons, and exercise 
 
 ### 1. Remove the Windows helper
 
-In the original project folder, double-click **Uninstall.cmd**. If you prefer PowerShell, run `.\Uninstall.cmd` from that folder instead. You can also [start from Windows Settings](#uninstall-from-windows-settings).
+In the original project folder, double-click **Uninstall.cmd** or run `.\Uninstall.cmd` from a terminal in that folder. You can also [start from Windows Settings](#uninstall-from-windows-settings).
 
 Click **Remove helper** to remove the two generated files and both registry entries. Your browser data stays in place.
 

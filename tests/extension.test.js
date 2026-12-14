@@ -50,8 +50,8 @@ test("the installer trusts the ID derived from the extension public key", () => 
   createPublicKey({ key, format: "der", type: "spki" });
   const id = createHash("sha256").update(key).digest("hex").slice(0, 32)
     .replace(/./g, digit => "abcdefghijklmnop"[parseInt(digit, 16)]);
-  const script = fs.readFileSync(path.join(__dirname, "../native/install.ps1"), "utf8");
-  assert.ok(script.includes("$extensionId = '" + id + "'"));
+  const script = fs.readFileSync(path.join(__dirname, "../native/installer.py"), "utf8");
+  assert.ok(script.includes('EXTENSION_ID = "' + id + '"'));
 });
 
 test("Explorer shows only the two setup launchers at the top level", () => {
@@ -60,9 +60,13 @@ test("Explorer shows only the two setup launchers at the top level", () => {
   assert.deepEqual(launchers.sort(), ["Setup.cmd", "Uninstall.cmd"]);
   for (const name of launchers) {
     const script = fs.readFileSync(path.join(root, name), "utf8");
-    assert.match(script, /-File "%~dp0native\\setup\.ps1"/);
-    assert.equal(script.includes(" -Remove"), name === "Uninstall.cmd");
+    assert.match(script, /"%~dp0native\\start\.cmd"/);
+    assert.equal(script.includes(" --remove"), name === "Uninstall.cmd");
+    assert.doesNotMatch(script, /powershell|\.ps1/i);
   }
+  const launcher = fs.readFileSync(path.join(root, "native/start.cmd"), "utf8");
+  assert.match(launcher, /"%~dp0setup\.py"/);
+  assert.doesNotMatch(launcher, /powershell|\.ps1/i);
 });
 
 test("installs only the two web menu actions, including after updates", () => {

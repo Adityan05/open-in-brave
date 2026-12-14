@@ -1,5 +1,8 @@
 @echo off
 setlocal DisableDelayedExpansion
 title Open in Brave - Uninstall
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -STA -WindowStyle Minimized -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "%~dp0native\setup.ps1" -Remove
-if errorlevel 1 pause
+if exist "%~dp0native\start.cmd" "%~dp0native\start.cmd" --remove
+echo Open in Brave needs the complete project folder.
+echo Right-click the ZIP, choose Extract All and open Uninstall.cmd in the extracted folder.
+pause
+exit /b 1

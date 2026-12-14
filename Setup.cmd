@@ -1,5 +1,8 @@
 @echo off
 setlocal DisableDelayedExpansion
 title Open in Brave - Setup
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -STA -WindowStyle Minimized -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "%~dp0native\setup.ps1"
-if errorlevel 1 pause
+if exist "%~dp0native\start.cmd" "%~dp0native\start.cmd"
+echo Open in Brave needs the complete project folder.
+echo Right-click the ZIP, choose Extract All and open Setup.cmd in the extracted folder.
+pause
+exit /b 1
