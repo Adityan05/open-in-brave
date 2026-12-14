@@ -1,4 +1,5 @@
-[![Download](https://img.shields.io/badge/Download_for_Windows-0078D4?style=for-the-badge)](https://github.com/Adityan05/open-in-brave/archive/refs/tags/v1.1.0.zip)
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoMTF2MTFIMHpNMTMgMGgxMXYxMUgxM3pNMCAxM2gxMXYxMUgwek0xMyAxM2gxMXYxMUgxM3oiLz48L3N2Zz4=)](https://github.com/Adityan05/open-in-brave/archive/refs/tags/v1.1.0.zip)
+
 # <img src="extension/icons/48.png" width="34" alt=""> Open in Brave
 
 Right-click a link or the current page in Google Chrome to open it in Brave on Windows. The extension passes along the full web address, including query parameters and video timestamps already in the URL.
